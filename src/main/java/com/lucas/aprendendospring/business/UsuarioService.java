@@ -11,6 +11,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 @RequiredArgsConstructor // --> cria um construtor que utiliza somente atributos com "final"
 public class UsuarioService {
 
+
+
+
     //está sendo iniciado pelo RequiredArgsConstructor
     private final UsuarioRepository usuarioRespository;
     private final PasswordEncoder passwordEncoder;
@@ -20,6 +23,8 @@ public class UsuarioService {
             emailExiste(usuario.getEmail());
             usuario.setSenha(passwordEncoder.encode(usuario.getSenha()));
             return usuarioRespository.save(usuario);
+
+
         } catch (ConflictException e) {
             throw new ConflictException("E-mail já cadastrado", e.getCause());
         }
